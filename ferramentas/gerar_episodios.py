@@ -16,6 +16,7 @@ from pathlib import Path
 CANAL = 'UCePukwDVZTfDIVCHhbu0Lgg'
 FEED = f'https://www.youtube.com/feeds/videos.xml?channel_id={CANAL}'
 SITE = 'https://historias-da-tronqueira.github.io'
+SPOTIFY = 'https://open.spotify.com/show/7l3grf2ruIfBGefH92MdtN'
 RAIZ = Path(__file__).resolve().parents[1]
 DIR = RAIZ / 'episodios'
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015',
@@ -73,7 +74,7 @@ def pagina(ep: dict) -> str:
 <h1>{html.escape(ep['titulo'])}</h1>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{ep['video_id']}" title="{html.escape(ep['titulo'])}" loading="lazy" allowfullscreen></iframe></div>
 <div class="desc">{_linkar(ep['descricao'])}</div>
-<p><a href="https://www.youtube.com/watch?v={ep['video_id']}">Assistir no YouTube</a></p>
+<p><a href="https://www.youtube.com/watch?v={ep['video_id']}">Assistir no YouTube</a> · <a href="{SPOTIFY}">Ouvir no Spotify</a></p>
 <footer>Narração e imagens geradas com inteligência artificial, a partir de pesquisa com fontes. Fundamento é de cada casa: aqui não se ensina ritual.</footer>
 </body></html>
 """
