@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+ <channel>
+  <title>Histórias da Tronqueira</title>
+  <link>https://historias-da-tronqueira.github.io/</link>
+  <atom:link href="https://historias-da-tronqueira.github.io/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+  <language>pt-br</language>
+  <description>Mitos de orixás, exus, pombagiras e malandros, contados com fonte. Cada episódio narra uma história da tradição oral ou de pesquisa publicada, com as fontes na descrição. Narração e imagens geradas com inteligência artificial, a partir de roteiro e pesquisa do canal.</description>
+  <itunes:summary>Mitos de orixás, exus, pombagiras e malandros, contados com fonte. Cada episódio narra uma história da tradição oral ou de pesquisa publicada, com as fontes na descrição. Narração e imagens geradas com inteligência artificial, a partir de roteiro e pesquisa do canal.</itunes:summary>
+  <itunes:author>Histórias da Tronqueira</itunes:author>
+  <itunes:owner><itunes:name>Histórias da Tronqueira</itunes:name><itunes:email>historiasdatronqueira@gmail.com</itunes:email></itunes:owner>
+  <itunes:image href="https://historias-da-tronqueira.github.io/podcast/capa.jpg"/>
+  <image><url>https://historias-da-tronqueira.github.io/podcast/capa.jpg</url><title>Histórias da Tronqueira</title><link>https://historias-da-tronqueira.github.io/</link></image>
+  <itunes:category text="Religion &amp; Spirituality"><itunes:category text="Spirituality"/></itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:type>episodic</itunes:type>
+  <lastBuildDate>Fri, 27 Nov 2026 22:00:00 +0000</lastBuildDate>
+  <item>
+   <title>Iansã e a pele escondida no celeiro</title>
+   <description><![CDATA[No meio de um casamento, uma mulher entra num celeiro e encontra, enfim, a pele que lhe tomaram. O que acontece quando ela volta a vestir o que sempre foi dela?
+
+Ogum, caçador, vê uma búfala deixar a pele na mata e se transformar em mulher: Iansã. Ele esconde a pele e os chifres, e ela aceita se casar com ele, impondo uma única condição. Anos depois, o ciúme das outras esposas coloca essa condição à prova. Uma história sobre promessa, ciúme e o que acontece quando alguém reencontra o que lhe pertence.
+
+Sobre esta história: itã registrado em fonte; as versões mudam de casa para casa.
+
+Capítulos
+00:00 A búfala na mata
+02:05 O casamento e a condição
+05:27 O celeiro de milho
+
+Fontes desta história:
+- José Diêgo Leite Santana. A (re)invenção dos corpos do Sul e as pedagogias africanas no enfrentamento à colonialidade do ser. https://repositorio.ufpe.br/bitstream/123456789/38948/1/DISSERTA%C3%87%C3%83O%20Jos%C3%A9%20Di%C3%AAgo%20Leite%20Santana.pdf
+- sem autor indicado. Iansã e o manto de búfalo. https://terreirosdeumbanda.com.br/assets/orixas/iansa/lenda_iansa_1.html
+- sem autor indicado. Iansã na Umbanda: cor, dia, saudação e ervas. https://www.templofilhosdotempo.com.br/orixas/iansa
+- sem autor indicado. Oyá. https://povodoaxe.com.br/orixas/iansa/
+
+Narração e imagens geradas com inteligência artificial, a partir de roteiro e pesquisa do canal.
+Sons e trilha: Freesound (CC0).
+
+#Iansã #Orixás #Candomblé
+
+
+Em vídeo: https://www.youtube.com/watch?v=4IOwJwPJWqM]]></description>
+   <itunes:summary><![CDATA[No meio de um casamento, uma mulher entra num celeiro e encontra, enfim, a pele que lhe tomaram. O que acontece quando ela volta a vestir o que sempre foi dela?
+
+Ogum, caçador, vê uma búfala deixar a pele na mata e se transformar em mulher: Iansã. Ele esconde a pele e os chifres, e ela aceita se casar com ele, impondo uma única condição. Anos depois, o ciúme das outras esposas coloca essa condição à prova. Uma história sobre promessa, ciúme e o que acontece quando alguém reencontra o que lhe pertence.
+
+Sobre esta história: itã registrado em fonte; as versões mudam de casa para casa.
+
+Capítulos
+00:00 A búfala na mata
+02:05 O casamento e a condição
+05:27 O celeiro de milho
+
+Fontes desta história:
+- José Diêgo Leite Santana. A (re)invenção dos corpos do Sul e as pedagogias africanas no enfrentamento à colonialidade do ser. https://repositorio.ufpe.br/bitstream/123456789/38948/1/DISSERTA%C3%87%C3%83O%20Jos%C3%A9%20Di%C3%AAgo%20Leite%20Santana.pdf
+- sem autor indicado. Iansã e o manto de búfalo. https://terreirosdeumbanda.com.br/assets/orixas/iansa/lenda_iansa_1.html
+- sem autor indicado. Iansã na Umbanda: cor, dia, saudação e ervas. https://www.templofilhosdotempo.com.br/orixas/iansa
+- sem autor indicado. Oyá. https://povodoaxe.com.br/orixas/iansa/
+
+Narração e imagens geradas com inteligência artificial, a partir de roteiro e pesquisa do canal.
+Sons e trilha: Freesound (CC0).
+
+#Iansã #Orixás #Candomblé
+
+
+Em vídeo: https://www.youtube.com/watch?v=4IOwJwPJWqM]]></itunes:summary>
+   <enclosure url="https://historias-da-tronqueira.github.io/podcast/audio/EP-0001.mp3" length="3394810" type="audio/mpeg"/>
+   <guid isPermaLink="false">tronqueira-EP-0001</guid>
+   <pubDate>Fri, 27 Nov 2026 22:00:00 +0000</pubDate>
+   <itunes:duration>00:07:04</itunes:duration>
+   <itunes:episodeType>full</itunes:episodeType>
+   <itunes:explicit>false</itunes:explicit>
+  </item>
+ </channel>
+</rss>
