@@ -91,7 +91,7 @@ def indice(eps: list) -> str:
 <style>{ESTILO}</style></head><body>
 <nav><a href="../index.html">Histórias da Tronqueira</a></nav>
 <h1>Episódios</h1>
-<p>Histórias de orixás, exus, pombagiras e malandros, contadas como se conta à noite na porta do terreiro, e com fonte. Episódio novo toda terça e sexta, às 19h.</p>
+<p>Histórias de orixás, exus, pombagiras e malandros, contadas como se conta à noite na porta do terreiro, e com fonte. Episódio novo toda terça, quinta e sábado, às 19h.</p>
 <ul>
 {itens}
 </ul>
