@@ -15,9 +15,9 @@ SITE = 'https://historias-da-tronqueira.github.io'
 RAIZ = Path(__file__).resolve().parents[1]
 DIR = RAIZ / 'podcast'
 TITULO = 'Histórias da Tronqueira'
+# Sem aviso voluntário de IA (diretriz de 29/11) e dizendo que há ficção do canal (auditoria S14-22).
 DESCRICAO = ('Mitos de orixás, exus, pombagiras e malandros, contados com fonte. Cada episódio narra uma história '
-             'da tradição oral ou de pesquisa publicada, com as fontes na descrição. Narração e imagens geradas com '
-             'inteligência artificial, a partir de roteiro e pesquisa do canal.')
+             'da tradição oral, de pesquisa publicada ou uma ficção do canal, e a descrição diz qual é, com as fontes.')
 EMAIL = 'historiasdatronqueira@gmail.com'
 ESTREIA_UTC = 22          # 19h em Brasília
 

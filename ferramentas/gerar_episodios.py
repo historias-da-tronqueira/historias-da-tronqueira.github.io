@@ -6,6 +6,7 @@ O feed só traz os 15 envios mais recentes; por isso o acervo fica em episodios/
 """
 import html
 import json
+from xml.sax.saxutils import escape
 import re
 import sys
 import unicodedata
@@ -27,6 +28,23 @@ ESTILO = ('body{font-family:system-ui,sans-serif;max-width:760px;margin:40px aut
           '.video{position:relative;padding-top:56.25%;margin:20px 0}.video iframe{position:absolute;inset:0;'
           'width:100%;height:100%;border:0}footer,nav{font-size:.9rem;color:#5b534a}li{margin:.4em 0}'
           '.desc{white-space:pre-wrap}')
+
+
+ID_VIDEO = re.compile(r'^[A-Za-z0-9_-]{11}$')
+SLUG_OK = re.compile(r'^[a-z0-9-]{1,90}$')
+AVISO_IA = 'Narração e imagens geradas com inteligência artificial'
+
+
+def json_ld(dados: dict) -> str:
+    """JSON dentro de <script>: escapa < > & para um título nunca fechar a tag (auditoria S14-09)."""
+    return (json.dumps(dados, ensure_ascii=False)
+            .replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'))
+
+
+def sem_aviso_ia(texto: str) -> str:
+    """Diretriz editorial de 29/11: sem aviso voluntário de IA no texto público (o rótulo do YouTube continua)."""
+    linhas = [l for l in texto.split('\n') if not l.strip().startswith(AVISO_IA)]
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(linhas)).strip('\n')
 
 
 def slug(t: str) -> str:
@@ -54,7 +72,7 @@ def _linkar(texto: str) -> str:
 
 
 def pagina(ep: dict) -> str:
-    resumo = ep['descricao'].split('\n\n')[0][:300]
+    resumo = sem_aviso_ia(ep['descricao']).split('\n\n')[0][:300]
     ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': ep['titulo'], 'description': resumo,
           'thumbnailUrl': [ep['miniatura'] or f"https://i.ytimg.com/vi/{ep['video_id']}/hqdefault.jpg"],
           'uploadDate': ep['publicado_em'], 'embedUrl': f"https://www.youtube-nocookie.com/embed/{ep['video_id']}",
@@ -68,14 +86,14 @@ def pagina(ep: dict) -> str:
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(ep['titulo'])}"><meta property="og:type" content="video.other">
 <meta property="og:image" content="{html.escape(ld['thumbnailUrl'][0])}"><meta property="og:url" content="{url}">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json_ld(ld)}</script>
 <style>{ESTILO}</style></head><body>
 <nav><a href="../index.html">Histórias da Tronqueira</a> · <a href="index.html">Todos os episódios</a></nav>
 <h1>{html.escape(ep['titulo'])}</h1>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{ep['video_id']}" title="{html.escape(ep['titulo'])}" loading="lazy" allowfullscreen></iframe></div>
-<div class="desc">{_linkar(ep['descricao'])}</div>
+<div class="desc">{_linkar(sem_aviso_ia(ep['descricao']))}</div>
 <p><a href="https://www.youtube.com/watch?v={ep['video_id']}">Assistir no YouTube</a> · <a href="{SPOTIFY}">Ouvir no Spotify</a></p>
-<footer>Narração e imagens geradas com inteligência artificial, a partir de pesquisa com fontes. Fundamento é de cada casa: aqui não se ensina ritual.</footer>
+<footer>Histórias contadas a partir de pesquisa com fontes. Fundamento é de cada casa: aqui não se ensina ritual.</footer>
 </body></html>
 """
 
@@ -107,18 +125,19 @@ def main(xml_bytes: bytes | None = None):
     arq = DIR / 'acervo.json'
     acervo = {e['video_id']: e for e in json.loads(arq.read_text(encoding='utf-8'))} if arq.exists() else {}
     for e in ler_feed(xml_bytes):
-        if e['short'] or not e['video_id']:
+        if e['short'] or not ID_VIDEO.match(e['video_id'] or ''):      # ID estranho não vira caminho (S14-10)
             continue
         e['slug'] = acervo.get(e['video_id'], {}).get('slug') or slug(e['titulo'])
         acervo[e['video_id']] = e
-    eps = sorted(acervo.values(), key=lambda e: e['publicado_em'], reverse=True)
+    eps = sorted((e for e in acervo.values() if ID_VIDEO.match(e.get('video_id') or '')
+                  and SLUG_OK.match(e.get('slug') or '')), key=lambda e: e['publicado_em'], reverse=True)
     for e in eps:
         (DIR / f"{e['slug']}.html").write_text(pagina(e), encoding='utf-8')
     (DIR / 'index.html').write_text(indice(eps), encoding='utf-8')
     arq.write_text(json.dumps(eps, ensure_ascii=False, indent=1), encoding='utf-8')
     urls = [f'{SITE}/', f'{SITE}/episodios/'] + [f"{SITE}/episodios/{e['slug']}.html" for e in eps]
     (RAIZ / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + '\n'.join(f'<url><loc>{u}</loc></url>' for u in urls) + '\n</urlset>\n', encoding='utf-8')
+                                      + '\n'.join(f'<url><loc>{escape(u)}</loc></url>' for u in urls) + '\n</urlset>\n', encoding='utf-8')
     (RAIZ / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
     print(f'{len(eps)} episódios no site')
 
