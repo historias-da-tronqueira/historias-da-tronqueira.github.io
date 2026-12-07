@@ -124,6 +124,12 @@ p{margin:0 0 1em}
 .trilha{font-size:.84rem;color:var(--nevoa);margin-bottom:18px}
 .trilha a{color:var(--nevoa)}
 
+/* A história (narração do episódio) */
+.historia{margin:40px 0 10px;font:400 1.2rem/1.85 var(--serif);color:#E6DFD2}
+.historia h2,.sobre{font-size:1.9rem;margin-top:1.2em}
+.historia p{margin:0 0 1.1em}
+.historia p:first-of-type::first-letter{float:left;font:600 3.4em/.85 var(--serif);color:var(--vela);margin:.08em .1em 0 0}
+
 /* Texto corrido (privacidade, termos) */
 .texto{padding:48px 0 20px}
 .texto h2{font-size:1.6rem;margin-top:1.4em}

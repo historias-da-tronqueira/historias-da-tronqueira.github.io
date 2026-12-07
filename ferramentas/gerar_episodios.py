@@ -171,14 +171,34 @@ def _livro(r: str, compacto: bool = False) -> str:
 </div>"""
 
 
+def _texto(ep: dict) -> list:
+    """Narração do episódio, exportada do repositório dos dados (scripts/texto_para_site.py) para
+    episodios/textos/<video_id>.json. Sem o arquivo, a página sai sem a seção 'A história'."""
+    arq = DIR / 'textos' / f"{ep['video_id']}.json"
+    if not arq.exists():
+        return []
+    try:
+        dados = json.loads(arq.read_text(encoding='utf-8'))
+    except ValueError:
+        return []
+    return [p for p in dados.get('paragrafos', []) if isinstance(p, str) and p.strip()]
+
+
 def pagina(ep: dict, outros: list | None = None) -> str:
     resumo = _resumo(ep)
+    texto = _texto(ep)
     ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': ep['titulo'], 'description': resumo,
           'thumbnailUrl': [ep['miniatura'] or _miniatura(ep)],
           'uploadDate': ep['publicado_em'], 'embedUrl': f"https://www.youtube-nocookie.com/embed/{ep['video_id']}",
           'contentUrl': f"https://www.youtube.com/watch?v={ep['video_id']}", 'inLanguage': 'pt-BR',
           'publisher': {'@type': 'Organization', 'name': 'Histórias da Tronqueira', 'url': SITE}}
+    if texto:
+        ld['transcript'] = '\n\n'.join(texto)
     url = f"{SITE}/episodios/{ep['slug']}.html"
+    historia = ''
+    if texto:
+        historia = ('<section class="historia" aria-labelledby="a-historia"><h2 id="a-historia">A história</h2>\n'
+                    + '\n'.join(f'<p>{html.escape(t)}</p>' for t in texto) + '\n</section>')
     trilha = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': f'{SITE}/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Episódios', 'item': f'{SITE}/episodios/'},
@@ -200,6 +220,8 @@ def pagina(ep: dict, outros: list | None = None) -> str:
 <div class="acoes"><a class="botao botao-vela" href="{INSCREVER}">Inscrever-se no canal</a>
 <a class="botao botao-linha" href="https://www.youtube.com/watch?v={ep['video_id']}">Assistir no YouTube</a>
 <a class="botao botao-linha" href="{SPOTIFY}">Ouvir no Spotify</a></div>
+{historia}
+<h2 class="sobre">Sobre este episódio</h2>
 <div class="desc">{_linkar(sem_aviso_ia(ep['descricao']))}</div>
 </div></article>
 {mais}
