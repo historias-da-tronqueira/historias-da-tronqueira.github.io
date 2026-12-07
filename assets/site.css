@@ -1,0 +1,142 @@
+/* Histórias da Tronqueira — identidade noturna (kit visual: noite, uma luz de vela, pincelada).
+   Cores e fontes do documento de identidade; fontes servidas do próprio site (sem Google Fonts, sem rastreio). */
+@font-face{font-family:"Cormorant";src:url("fontes/cormorant.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("fontes/montserrat.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --noite:#0E1116; --noite-2:#141820; --ardosia:#2A2F36; --nevoa:#8A929C; --papel:#ECE6DA; --papel-2:#C9C3B8;
+  --vela:#E8A33D; --vela-2:#F2BE6B; --vermelho:#9E1B1B; --dourado:#C9A227; --lua:#6F8FAF;
+  --serif:"Cormorant",Georgia,"Times New Roman",serif; --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --raio:12px; --largura:1120px; --leitura:760px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noite);color:var(--papel);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -200px,rgba(232,163,61,.07),transparent 70%)}
+img{max-width:100%;display:block}
+a{color:var(--vela);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--vela-2)}
+:focus-visible{outline:2px solid var(--vela);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:.01em;margin:0 0 .5em;color:#F5EFE3}
+h1{font-size:clamp(2.1rem,4.5vw,3.2rem)}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 1em}
+.envelope{max-width:var(--largura);margin:0 auto;padding:0 22px}
+.leitura{max-width:var(--leitura);margin:0 auto;padding:0 22px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Cabeçalho */
+.topo{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(201,162,39,.18)}
+.topo .envelope{display:flex;align-items:center;gap:18px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;color:#F5EFE3;text-decoration:none;font:600 1.35rem/1 var(--serif);letter-spacing:.03em}
+.marca img{width:30px;height:auto}
+.marca:hover{color:#fff}
+.menu{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:.88rem;font-weight:500}
+.menu a{color:var(--papel-2);text-decoration:none}
+.menu a:hover{color:var(--vela)}
+.menu a.botao-vela,.menu a.botao-vela:hover{color:#1A1206;white-space:nowrap}
+@media (max-width:760px){.menu a:not(.botao){display:none}.marca span{font-size:1.1rem;white-space:nowrap}.topo .envelope{gap:10px;padding:0 16px}}
+
+/* Botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.7em 1.3em;border-radius:999px;
+  font:600 .92rem/1 var(--sans);letter-spacing:.02em;text-decoration:none;border:1px solid transparent;transition:transform .15s,background .15s,box-shadow .15s}
+.botao:hover{transform:translateY(-1px)}
+.botao-vela{background:var(--vela);color:#1A1206}
+.botao-vela:hover{background:var(--vela-2);color:#1A1206;box-shadow:0 0 0 6px rgba(232,163,61,.15)}
+.botao-linha{border-color:rgba(236,230,218,.35);color:var(--papel)}
+.botao-linha:hover{border-color:var(--vela);color:var(--vela)}
+.botao-pequeno{min-height:38px;padding:.55em 1em;font-size:.82rem}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Abertura */
+.abertura{position:relative}
+.abertura picture{display:block;position:relative}
+.abertura picture img{width:100%;height:auto;max-height:78vh;object-fit:cover;object-position:center 40%}
+.abertura picture::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--noite));pointer-events:none}
+.chamada{text-align:center;padding:6px 22px 56px;position:relative;z-index:1}
+.frase-guia{font:italic 500 clamp(1.35rem,2.6vw,1.9rem)/1.35 var(--serif);color:var(--vela);margin:0 auto .6em;max-width:28ch}
+.chamada p.sub{color:var(--papel-2);max-width:60ch;margin:0 auto 1.6em}
+.chamada .acoes{justify-content:center}
+
+/* Seções */
+.secao{padding:64px 0}
+.secao+.secao{border-top:1px solid rgba(138,146,156,.14)}
+.olho{font:600 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--dourado);margin:0 0 14px}
+.cabeca-secao{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.cabeca-secao h2{margin:0}
+
+/* Destaque (episódio mais recente) */
+.destaque{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center}
+@media (max-width:860px){.destaque{grid-template-columns:1fr}}
+.capa-video{position:relative;display:block;border-radius:var(--raio);overflow:hidden;border:1px solid var(--ardosia);aspect-ratio:16/9;background:var(--noite-2)}
+.capa-video img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.capa-video:hover img{transform:scale(1.03)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:74px;height:74px;border-radius:50%;background:rgba(14,17,22,.72);border:2px solid var(--vela);display:grid;place-items:center;
+  box-shadow:0 0 40px rgba(232,163,61,.35)}
+.play span::before{content:"";margin-left:6px;border-left:20px solid var(--vela);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.destaque .resumo{color:var(--papel-2)}
+.data{font-size:.8rem;color:var(--nevoa);letter-spacing:.04em}
+
+/* Grade de episódios */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.cartao{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--papel)}
+.cartao .capa-video{transition:border-color .2s,box-shadow .2s}
+.cartao:hover .capa-video{border-color:rgba(232,163,61,.6);box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(232,163,61,.25)}
+.cartao h3{margin:0;font-size:1.25rem;color:#F5EFE3}
+.cartao:hover h3{color:var(--vela)}
+
+/* Livro */
+.livro{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:center;padding:40px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(42,47,54,.75),rgba(20,24,32,.9));border:1px solid rgba(201,162,39,.35)}
+.livro img{border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.25)}
+.livro p{color:var(--papel-2)}
+@media (max-width:760px){.livro{grid-template-columns:1fr;padding:26px;text-align:center}.livro img{max-width:200px;margin:0 auto}.livro .acoes{justify-content:center}}
+
+/* Faixa do podcast */
+.faixa{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 30px;border-radius:var(--raio);
+  background:rgba(111,143,175,.10);border:1px solid rgba(111,143,175,.35)}
+.faixa p{margin:0;color:var(--papel-2)}
+.faixa strong{font:600 1.35rem/1.2 var(--serif);color:#F5EFE3;display:block}
+
+/* Como contamos */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media (max-width:860px){.tres{grid-template-columns:1fr}}
+.tres div{padding:24px;border-radius:var(--raio);background:var(--noite-2);border:1px solid rgba(138,146,156,.16)}
+.tres h3{color:var(--vela);font-size:1.3rem}
+.tres p{margin:0;color:var(--papel-2);font-size:.95rem}
+
+/* Ferramenta (texto exigido pela verificação do Google) */
+.ferramenta{font-size:.92rem;color:var(--papel-2)}
+.ferramenta h2{font-size:1.6rem}
+.ferramenta ul{padding-left:1.2em}
+
+/* Página de episódio */
+.episodio{padding:44px 0 20px}
+.episodio h1{margin-bottom:.35em}
+.video{position:relative;padding-top:56.25%;margin:22px 0 18px;border-radius:var(--raio);overflow:hidden;border:1px solid var(--ardosia);
+  box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.desc{white-space:pre-wrap;color:var(--papel-2);background:var(--noite-2);border:1px solid rgba(138,146,156,.16);border-radius:var(--raio);
+  padding:24px 26px;margin:26px 0;font-size:.95rem}
+.trilha{font-size:.84rem;color:var(--nevoa);margin-bottom:18px}
+.trilha a{color:var(--nevoa)}
+
+/* Texto corrido (privacidade, termos) */
+.texto{padding:48px 0 20px}
+.texto h2{font-size:1.6rem;margin-top:1.4em}
+.texto li{margin:.35em 0}
+
+/* Rodapé */
+.rodape{margin-top:40px;padding:44px 0 56px;border-top:1px solid rgba(201,162,39,.18);background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.rodape .envelope{display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+@media (max-width:760px){.rodape .envelope{grid-template-columns:1fr}}
+.rodape .frase{font:italic 500 1.2rem/1.4 var(--serif);color:var(--papel-2);margin:12px 0}
+.rodape small{color:var(--nevoa);font-size:.8rem;display:block}
+.rodape nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:.88rem;align-content:start}
+.rodape nav a{color:var(--papel-2);text-decoration:none}
+.rodape nav a:hover{color:var(--vela)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
