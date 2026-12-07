@@ -29,6 +29,8 @@ INSCREVER = f'{YOUTUBE}?sub_confirmation=1'
 KINDLE = 'https://www.amazon.com.br/dp/B0HS1BNWHD'
 IMPRESSO = 'https://clubedeautores.com.br/livro/historias-da-tronqueira'
 CONTATO = 'historiasdatronqueira@gmail.com'
+PERFIS = [YOUTUBE, 'https://www.instagram.com/historiasdatronqueira/', 'https://www.facebook.com/profile.php?id=61597084672379',
+          SPOTIFY, 'https://br.pinterest.com/histriasdatronqueira/']
 FRASE_GUIA = 'Antes de entrar no terreiro, a história passa por aqui.'
 DESCRICAO_CANAL = ('Canal no YouTube de histórias narradas sobre mitos, orixás e entidades das religiões de matriz africana '
                    'no Brasil, contadas com respeito às tradições e com as fontes citadas em cada episódio.')
@@ -79,20 +81,30 @@ def _resumo(ep: dict) -> str:
     return sem_aviso_ia(ep['descricao']).split('\n\n')[0][:300]
 
 
+def _meta(texto: str, limite: int = 158) -> str:
+    """Descrição para o Google: até ~158 caracteres, cortada em palavra inteira (o Google corta o resto)."""
+    texto = ' '.join(texto.split())
+    if len(texto) <= limite:
+        return texto
+    return texto[:limite].rsplit(' ', 1)[0].rstrip(',;:—-') + '…'
+
+
 def _miniatura(ep: dict, tamanho: str = 'hqdefault') -> str:
     return f"https://i.ytimg.com/vi/{ep['video_id']}/{tamanho}.jpg"
 
 
-def _cabeca(titulo: str, descricao: str, canonical: str, r: str, extra: str = '', imagem: str = '') -> str:
+def _cabeca(titulo: str, descricao: str, canonical: str, r: str, extra: str = '', imagem: str = '',
+           tipo: str = 'website') -> str:
     """<head> comum. `r` é o caminho até a raiz do site ('' na raiz, '../' em /episodios/)."""
     imagem = imagem or f'{SITE}/assets/img/og.jpg'
+    descricao = _meta(descricao)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(descricao)}">
 <link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#0E1116">
-<meta property="og:site_name" content="Histórias da Tronqueira"><meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Histórias da Tronqueira"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="{tipo}">
 <meta property="og:title" content="{html.escape(titulo)}"><meta property="og:description" content="{html.escape(descricao)}">
 <meta property="og:image" content="{html.escape(imagem)}"><meta property="og:url" content="{canonical}">
 <meta name="twitter:card" content="summary_large_image">
@@ -167,13 +179,18 @@ def pagina(ep: dict, outros: list | None = None) -> str:
           'contentUrl': f"https://www.youtube.com/watch?v={ep['video_id']}", 'inLanguage': 'pt-BR',
           'publisher': {'@type': 'Organization', 'name': 'Histórias da Tronqueira', 'url': SITE}}
     url = f"{SITE}/episodios/{ep['slug']}.html"
+    trilha = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': f'{SITE}/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Episódios', 'item': f'{SITE}/episodios/'},
+        {'@type': 'ListItem', 'position': 3, 'name': ep['titulo'], 'item': url}]}
     mais = ''
     if outros:
         mais = ('<section class="secao"><div class="envelope"><div class="cabeca-secao"><h2>Mais histórias</h2>'
                 '<a href="index.html">Ver todas</a></div><div class="grade">'
                 + '\n'.join(_cartao(o, '') for o in outros[:3]) + '</div></div></section>')
     return (_cabeca(f"{ep['titulo']} | Histórias da Tronqueira", resumo, url, '../',
-                    f'<script type="application/ld+json">{json_ld(ld)}</script>\n', ld['thumbnailUrl'][0])
+                    f'<script type="application/ld+json">{json_ld(ld)}</script>\n'
+                    f'<script type="application/ld+json">{json_ld(trilha)}</script>\n', ld['thumbnailUrl'][0], 'video.other')
             + _topo('../') + f"""
 <main><article class="episodio"><div class="leitura">
 <p class="trilha"><a href="../index.html">Início</a> › <a href="index.html">Episódios</a></p>
@@ -191,9 +208,12 @@ def pagina(ep: dict, outros: list | None = None) -> str:
 
 
 def indice(eps: list) -> str:
+    lista = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'url': f"{SITE}/episodios/{e['slug']}.html", 'name': e['titulo']}
+        for i, e in enumerate(eps)]}
     return (_cabeca('Episódios | Histórias da Tronqueira',
                     'Histórias de orixás, exus, pombagiras e malandros, contadas com fonte. Todos os episódios do canal.',
-                    f'{SITE}/episodios/', '../')
+                    f'{SITE}/episodios/', '../', f'<script type="application/ld+json">{json_ld(lista)}</script>\n')
             + _topo('../') + f"""
 <main><section class="secao"><div class="envelope">
 <p class="olho">Acervo</p><h1>Episódios</h1>
@@ -221,8 +241,16 @@ def inicio(eps: list) -> str:
     """Página inicial: abertura com o banner, o episódio mais recente, a grade, o livro, o podcast e a ferramenta
     (o texto da ferramenta e os links de privacidade e termos ficam na página inicial: exigência da verificação do
     Google para o acesso à API do YouTube)."""
-    ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Histórias da Tronqueira', 'url': f'{SITE}/',
-          'inLanguage': 'pt-BR', 'description': DESCRICAO_CANAL}
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': f'{SITE}/#canal', 'name': 'Histórias da Tronqueira', 'url': f'{SITE}/',
+         'logo': f'{SITE}/marca/avatar_800.jpg', 'description': DESCRICAO_CANAL, 'sameAs': PERFIS,
+         'email': CONTATO},
+        {'@type': 'WebSite', '@id': f'{SITE}/#site', 'name': 'Histórias da Tronqueira', 'url': f'{SITE}/',
+         'inLanguage': 'pt-BR', 'publisher': {'@id': f'{SITE}/#canal'}},
+        {'@type': 'Book', 'name': 'Histórias da Tronqueira, vol. 1', 'inLanguage': 'pt-BR',
+         'image': f'{SITE}/assets/img/livro-capa.webp', 'publisher': {'@id': f'{SITE}/#canal'},
+         'description': 'Mitos, encantados e memórias das religiões afro-brasileiras e da diáspora: 18 histórias.',
+         'url': f'{SITE}/#livro', 'sameAs': [KINDLE, IMPRESSO]}]}
     destaque = grade = ''
     if eps:
         d = eps[0]
@@ -245,7 +273,7 @@ def inicio(eps: list) -> str:
 <main>
 <section class="abertura">
 <h1 class="so-leitor">Histórias da Tronqueira</h1>
-<picture><source media="(max-width:960px)" srcset="assets/img/banner-960.webp"><img src="assets/img/banner-1920.webp"
+<picture><source media="(max-width:960px)" srcset="assets/img/banner-960.webp"><img src="assets/img/banner-1920.webp" fetchpriority="high"
  alt="Histórias da Tronqueira: mitos de orixás, exus e pombagiras, contados com fonte. Pintura de um homem de terno branco e chapéu numa rua de pedra à noite."
  width="1920" height="1080"></picture>
 <div class="chamada"><p class="frase-guia">{FRASE_GUIA}</p>
@@ -291,6 +319,19 @@ TERMOS = """<h1>Termos de uso</h1>
 <p>A ferramenta usa os Serviços de API do YouTube. Ao usá-la, o usuário concorda com os <a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a> e com a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</p>"""
 
 
+def nao_encontrada() -> str:
+    """404 do GitHub Pages: caminhos absolutos, porque a página aparece em qualquer endereço."""
+    corpo = (_cabeca('Página não encontrada · Histórias da Tronqueira', 'Esta página não existe.', f'{SITE}/', '/')
+             .replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"')
+             + _topo('/') + '''
+<main><article class="texto"><div class="leitura" style="text-align:center;padding:60px 22px">
+<p class="olho">Erro 404</p><h1>Esta trilha não leva a lugar nenhum</h1>
+<p style="color:var(--papel-2)">A página que você procurou não existe ou mudou de endereço.</p>
+<div class="acoes" style="justify-content:center"><a class="botao botao-vela" href="/episodios/">Ver os episódios</a>
+<a class="botao botao-linha" href="/index.html">Voltar ao início</a></div></div></article></main>''' + _rodape('/'))
+    return corpo
+
+
 def texto_legal(titulo: str, corpo: str, arquivo: str) -> str:
     return (_cabeca(f'{titulo} · Histórias da Tronqueira', f'{titulo} do Tronqueira Publicador, ferramenta interna do canal.',
                     f'{SITE}/{arquivo}', '')
@@ -317,10 +358,15 @@ def main(xml_bytes: bytes | None = None):
     (RAIZ / 'index.html').write_text(inicio(eps), encoding='utf-8')
     (RAIZ / 'privacidade.html').write_text(texto_legal('Política de privacidade', PRIVACIDADE, 'privacidade.html'), encoding='utf-8')
     (RAIZ / 'termos.html').write_text(texto_legal('Termos de uso', TERMOS, 'termos.html'), encoding='utf-8')
+    (RAIZ / '404.html').write_text(nao_encontrada(), encoding='utf-8')
     arq.write_text(json.dumps(eps, ensure_ascii=False, indent=1), encoding='utf-8')
-    urls = [f'{SITE}/', f'{SITE}/episodios/'] + [f"{SITE}/episodios/{e['slug']}.html" for e in eps]
-    (RAIZ / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + '\n'.join(f'<url><loc>{escape(u)}</loc></url>' for u in urls) + '\n</urlset>\n', encoding='utf-8')
+    recente = eps[0]['publicado_em'][:10] if eps else ''
+    urls = [(f'{SITE}/', recente), (f'{SITE}/episodios/', recente)] + [
+        (f"{SITE}/episodios/{e['slug']}.html", e['publicado_em'][:10]) for e in eps]
+    (RAIZ / 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + '\n'.join(f'<url><loc>{escape(u)}</loc>' + (f'<lastmod>{escape(d)}</lastmod>' if d else '') + '</url>'
+                     for u, d in urls) + '\n</urlset>\n', encoding='utf-8')
     (RAIZ / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
     print(f'{len(eps)} episódios no site')
 

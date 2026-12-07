@@ -17,6 +17,6 @@ jobs:
       - run: |
           git config user.name "historias-da-tronqueira[bot]"
           git config user.email "historiasdatronqueira@gmail.com"
-          git add index.html privacidade.html termos.html episodios sitemap.xml robots.txt podcast/feed.xml pins
+          git add index.html privacidade.html termos.html 404.html episodios sitemap.xml robots.txt podcast/feed.xml pins
           git diff --cached --quiet || git commit -m "Páginas de episódio atualizadas pelo feed do canal"
           git push
