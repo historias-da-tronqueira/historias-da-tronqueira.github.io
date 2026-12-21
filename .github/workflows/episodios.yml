@@ -1,7 +1,7 @@
 name: Páginas de episódio
 on:
   schedule:
-    - cron: "13 2 * * *"      # 23h13 em Brasília, depois das estreias das 19h
+    - cron: "13 2 * * *"      # 23h13 em Brasília, depois das estreias das 19h e do áudio do motor (22h27)
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,11 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python ferramentas/gerar_episodios.py
+      - name: Áudio do podcast que o motor publicou depois da estreia
+        env: {GITHUB_TOKEN: "${{ github.token }}"}
+        run: python ferramentas/baixar_podcast.py
       - run: python ferramentas/gerar_podcast.py
       - run: pip install -q pillow && python ferramentas/gerar_pins.py
       - run: |
           git config user.name "historias-da-tronqueira[bot]"
           git config user.email "historiasdatronqueira@gmail.com"
-          git add index.html privacidade.html termos.html 404.html episodios sitemap.xml robots.txt podcast/feed.xml pins
+          git add index.html privacidade.html termos.html 404.html episodios sitemap.xml robots.txt podcast/feed.xml podcast/audio podcast/episodios pins
           git diff --cached --quiet || git commit -m "Páginas de episódio atualizadas pelo feed do canal"
           git push
