@@ -93,14 +93,22 @@ def _miniatura(ep: dict, tamanho: str = 'hqdefault') -> str:
     return f"https://i.ytimg.com/vi/{ep['video_id']}/{tamanho}.jpg"
 
 
+def _titulo_seo_episodio(titulo: str) -> str:
+    """Preserva o título editorial e omite apenas o sufixo de marca quando excede
+    a referência de 70 caracteres. O site continua identificado por og:site_name.
+    Títulos editoriais maiores não são truncados automaticamente."""
+    com_marca = f'{titulo} | Histórias da Tronqueira'
+    return com_marca if len(com_marca) <= 70 else titulo
+
+
 def _cabeca(titulo: str, descricao: str, canonical: str, r: str, extra: str = '', imagem: str = '',
-           tipo: str = 'website') -> str:
+           tipo: str = 'website', titulo_seo: str | None = None) -> str:
     """<head> comum. `r` é o caminho até a raiz do site ('' na raiz, '../' em /episodios/)."""
     imagem = imagem or f'{SITE}/assets/img/og.jpg'
     descricao = _meta(descricao)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(titulo)}</title>
+<title>{html.escape(titulo_seo if titulo_seo is not None else titulo)}</title>
 <meta name="description" content="{html.escape(descricao)}">
 <link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#0E1116">
@@ -210,7 +218,7 @@ def pagina(ep: dict, outros: list | None = None) -> str:
                 + '\n'.join(_cartao(o, '') for o in outros[:3]) + '</div></div></section>')
     return (_cabeca(f"{ep['titulo']} | Histórias da Tronqueira", resumo, url, '../',
                     f'<script type="application/ld+json">{json_ld(ld)}</script>\n'
-                    f'<script type="application/ld+json">{json_ld(trilha)}</script>\n', ld['thumbnailUrl'][0], 'video.other')
+                    f'<script type="application/ld+json">{json_ld(trilha)}</script>\n', ld['thumbnailUrl'][0], 'video.other', titulo_seo=_titulo_seo_episodio(ep['titulo']))
             + _topo('../') + f"""
 <main><article class="episodio"><div class="leitura">
 <p class="trilha"><a href="../index.html">Início</a> › <a href="index.html">Episódios</a></p>
@@ -234,7 +242,7 @@ def indice(eps: list) -> str:
         {'@type': 'ListItem', 'position': i + 1, 'url': f"{SITE}/episodios/{e['slug']}.html", 'name': e['titulo']}
         for i, e in enumerate(eps)]}
     return (_cabeca('Episódios | Histórias da Tronqueira',
-                    'Histórias de orixás, exus, pombagiras e malandros, contadas com fonte. Todos os episódios do canal.',
+                    'Explore o acervo de histórias de orixás, exus, pombagiras e malandros, com vídeos, narrativas e fontes sobre as religiões de matriz africana.',
                     f'{SITE}/episodios/', '../', f'<script type="application/ld+json">{json_ld(lista)}</script>\n')
             + _topo('../') + f"""
 <main><section class="secao"><div class="envelope">
@@ -290,7 +298,8 @@ def inicio(eps: list) -> str:
                      '<div class="grade">' + '\n'.join(_cartao(e, 'episodios/') for e in eps[1:7]) + '</div></div></section>')
     return (_cabeca('Histórias da Tronqueira · mitos de orixás, exus e pombagiras, contados com fonte', DESCRICAO_CANAL,
                     f'{SITE}/', '', f'<script type="application/ld+json">{json_ld(ld)}</script>\n'
-                    '<link rel="preload" as="image" href="assets/img/banner-960.webp" media="(max-width:960px)">\n')
+                    '<link rel="preload" as="image" href="assets/img/banner-960.webp" media="(max-width:960px)">\n',
+                    titulo_seo='Histórias da Tronqueira | Orixás, exus e pombagiras')
             + _topo('') + f"""
 <main>
 <section class="abertura">
