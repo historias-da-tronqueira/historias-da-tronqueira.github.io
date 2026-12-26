@@ -19,6 +19,8 @@ class Cabeca(HTMLParser):
         self.meta = {}
         self.canonical = ''
         self.ld = []
+        self.iframes = []
+        self.links = []
         self._capture = None
         self.feed(documento)
 
@@ -28,6 +30,10 @@ class Cabeca(HTMLParser):
             self._capture = tag
         elif tag == 'script' and at.get('type') == 'application/ld+json':
             self._capture = 'json'
+        elif tag == 'iframe':
+            self.iframes.append(at.get('src'))
+        elif tag == 'a':
+            self.links.append(at.get('href'))
         elif tag == 'meta':
             self.meta[at.get('name', at.get('property'))] = at.get('content')
         elif tag == 'link' and at.get('rel') == 'canonical':
@@ -86,6 +92,11 @@ class SeoTest(unittest.TestCase):
                     self.assertEqual(doc.h1, ep['titulo'])
                     self.assertEqual(doc.meta['og:title'], ep['titulo'] + ' | Histórias da Tronqueira')
                     self.assertEqual(doc.ld[0]['name'], ep['titulo'])
+                    self.assertEqual(doc.ld[0]['@type'], 'VideoObject')
+                    self.assertNotIn('contentUrl', doc.ld[0])
+                    self.assertEqual(doc.ld[0]['embedUrl'], f"https://www.youtube-nocookie.com/embed/{ep['video_id']}")
+                    self.assertIn(doc.ld[0]['embedUrl'], doc.iframes)
+                    self.assertIn(f"https://www.youtube.com/watch?v={ep['video_id']}", doc.links)
                     self.assertEqual(doc.canonical, f"{g.SITE}/episodios/{ep['slug']}.html")
                     if len(ep['titulo']) <= 70:
                         self.assertLessEqual(len(doc.title), 70)

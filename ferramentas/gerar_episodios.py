@@ -198,7 +198,8 @@ def pagina(ep: dict, outros: list | None = None) -> str:
     ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': ep['titulo'], 'description': resumo,
           'thumbnailUrl': [ep['miniatura'] or _miniatura(ep)],
           'uploadDate': ep['publicado_em'], 'embedUrl': f"https://www.youtube-nocookie.com/embed/{ep['video_id']}",
-          'contentUrl': f"https://www.youtube.com/watch?v={ep['video_id']}", 'inLanguage': 'pt-BR',
+          # YouTube fornece um player incorporado, não um URL dos bytes do vídeo.
+          'inLanguage': 'pt-BR',
           'publisher': {'@type': 'Organization', 'name': 'Histórias da Tronqueira', 'url': SITE}}
     if texto:
         ld['transcript'] = '\n\n'.join(texto)
