@@ -1,0 +1,8 @@
+{
+ "_nota": "inicio = dia em que o feed foi ligado no Pinterest (AAAA-MM-DD); null = ainda não ligado. Use sempre o dia real: data antiga solta muitos pins de uma vez. ja_no_pinterest = pins que já existem lá, com ID nativo, e não entram de novo.",
+ "inicio": null,
+ "ja_no_pinterest": [
+  "iansa-e-a-pele-escondida-no-celeiro",
+  "ze-pelintra-apostou-a-palavra-contra-a-morte"
+ ]
+}
